@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Amna Ayaz · Operations Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #0c0a12; }
+    body {
+      background: #0c0a12;
+      color: #e8e4f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: none;
+      line-height: 1.5;
+    }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #0c0a12; }
+    ::-webkit-scrollbar-thumb { background: rgba(180, 150, 210, 0.3); border-radius: 10px; }
+    ::selection { background: rgba(180, 150, 210, 0.25); color: #fff; }
+
+    @media (pointer: coarse) { body { cursor: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 768px) {
+      .desktop-nav { display: none !important; }
+      .hero-grid { grid-template-columns: 1fr !important; gap: 30px !important; }
+      .exp-grid { grid-template-columns: 1fr !important; }
+      .stats-grid { grid-template-columns: 1fr 1fr !important; }
+      .footer-grid { grid-template-columns: 1fr !important; }
+      body { cursor: auto; }
+      #cursor-ring, #cursor-dot { display: none; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+  </style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div id="cursor-ring" style="
+  position:fixed; width:40px; height:40px; border-radius:50%;
+  border:1px solid rgba(180, 150, 210, 0.25); pointer-events:none;
+  z-index:99999; left:0; top:0; transform:translate(-50%,-50%);
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, width 0.4s, height 0.4s;
+  will-change: transform; background: rgba(180, 150, 210, 0.03);
+"></div>
+<div id="cursor-dot" style="
+  position:fixed; width:5px; height:5px; border-radius:50%;
+  background:#c4b0d8; pointer-events:none; z-index:99999;
+  left:0; top:0; transform:translate(-50%,-50%);
+  box-shadow: 0 0 20px rgba(180, 150, 210, 0.4);
+"></div>
+
+<!-- Preloader -->
+<div id="preloader" style="
+  position:fixed; inset:0; z-index:9999;
+  background:#0c0a12; display:flex; align-items:center; justify-content:center; flex-direction:column;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+">
+  <div style="position:relative;">
+    <div style="
+      width:80px; height:80px; border-radius:50%;
+      border:1px solid rgba(180,150,210,0.1);
+      border-top-color:#c4b0d8;
+      animation: spin 1.2s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+      margin:0 auto 30px;
+    "></div>
+    <span id="preloader-num" style="
+      font-family:'Space Grotesk',monospace; font-size:clamp(3rem,8vw,6rem);
+      font-weight:300; letter-spacing:-0.03em;
+      background:linear-gradient(135deg,#e8e4f0 30%,#7a6a8a 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    ">00</span>
+  </div>
+  <p style="font-family:'Inter',monospace; font-size:0.6rem; letter-spacing:0.3em; color:#5a4a6a; text-transform:uppercase; margin-top:16px;">Loading</p>
+</div>
+
+<style>
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+<!-- NAVBAR -->
+<header id="navbar" style="
+  position:fixed; top:0; left:0; width:100%; z-index:1000;
+  padding:0 32px; height:72px;
+  display:flex; align-items:center; justify-content:space-between;
+  transition:background 0.4s ease, backdrop-filter 0.4s ease;
+  background:transparent;
+  max-width:1280px; margin:0 auto; left:50%; transform:translateX(-50%);
+">
+  <a href="#hero" style="
+    font-family:'Space Grotesk',sans-serif; font-size:0.9rem; font-weight:400;
+    letter-spacing:0.05em; color:#e8e4f0; text-decoration:none;
+  ">Amna<span style="color:#7a6a8a;">.</span>Ayaz</a>
+
+  <nav class="desktop-nav" style="display:flex; gap:32px; align-items:center;">
+    <a href="#about" style="font-size:0.75rem; font-weight:300; color:#7a6a8a; text-decoration:none; letter-spacing:0.08em; transition:color 0.3s;">About</a>
+    <a href="#skills" style="font-size:0.75rem; font-weight:300; color:#7a6a8a; text-decoration:none; letter-spacing:0.08em; transition:color 0.3s;">Skills</a>
+    <a href="#experience" style="font-size:0.75rem; font-weight:300; color:#7a6a8a; text-decoration:none; letter-spacing:0.08em; transition:color 0.3s;">Experience</a>
+    <a href="#contact" style="font-size:0.75rem; font-weight:300; color:#7a6a8a; text-decoration:none; letter-spacing:0.08em; transition:color 0.3s;">Contact</a>
+  </nav>
+
+  <a href="mailto:Amnaayaz2000.11@gmail.com" style="
+    font-size:0.7rem; font-weight:300; letter-spacing:0.1em;
+    color:#e8e4f0; text-decoration:none; text-transform:uppercase;
+    padding:8px 20px; border:1px solid rgba(180,150,210,0.2); border-radius:50px;
+    transition:all 0.3s ease;
+  " onmouseover="this.style.borderColor='rgba(180,150,210,0.6)';this.style.background='rgba(180,150,210,0.05)'" 
+     onmouseout="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='transparent'">Hire Me</a>
+</header>
+
+<!-- HERO - Split Layout -->
+<section id="hero" style="min-height:100vh; display:flex; align-items:center; padding:100px 32px 60px; position:relative; overflow:hidden; background:#0c0a12;">
+  <canvas id="particle-canvas" style="position:absolute; inset:0; pointer-events:none; z-index:0;"></canvas>
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 60% 50% at 70% 40%, rgba(120,90,150,0.06) 0%, transparent 60%); pointer-events:none; z-index:1;"></div>
+  
+  <div style="max-width:1280px; margin:0 auto; width:100%; position:relative; z-index:2;">
+    <div class="hero-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;">
+      <!-- Left Column -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+          <span style="width:30px; height:1px; background:rgba(180,150,210,0.3);"></span>
+          <span style="font-family:'Inter',monospace; font-size:0.6rem; letter-spacing:0.2em; color:#7a6a8a; text-transform:uppercase;">Operation Specialist</span>
+        </div>
+        <h1 style="
+          font-family:'Space Grotesk',sans-serif;
+          font-size:clamp(3.5rem,10vw,7.5rem);
+          font-weight:300; letter-spacing:-0.04em; line-height:0.95;
+          color:#e8e4f0; margin:0;
+        ">
+          Amna<br>
+          <span style="color:#a090b8;">Ayaz</span>
+        </h1>
+        <p style="font-size:clamp(1rem,1.5vw,1.2rem); font-weight:300; color:#7a6a8a; margin-top:24px; max-width:480px; line-height:1.8;">
+          Dedicated operations professional with 6+ years of experience in facility management, contract administration, and team leadership.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;">
+          <span style="font-size:0.7rem; font-weight:300; color:#b0a0c0; border:1px solid rgba(180,150,210,0.12); padding:6px 16px; border-radius:50px;">CAFM</span>
+          <span style="font-size:0.7rem; font-weight:300; color:#b0a0c0; border:1px solid rgba(180,150,210,0.12); padding:6px 16px; border-radius:50px;">Salesforce</span>
+          <span style="font-size:0.7rem; font-weight:300; color:#b0a0c0; border:1px solid rgba(180,150,210,0.12); padding:6px 16px; border-radius:50px;">Contract Management</span>
+          <span style="font-size:0.7rem; font-weight:300; color:#b0a0c0; border:1px solid rgba(180,150,210,0.12); padding:6px 16px; border-radius:50px;">Client Relations</span>
+        </div>
+        <div style="margin-top:32px; display:flex; align-items:center; gap:20px;">
+          <a href="#contact" style="
+            font-family:'Inter',sans-serif; font-size:0.7rem; font-weight:400;
+            letter-spacing:0.1em; color:#0c0a12; text-decoration:none; text-transform:uppercase;
+            background:#c4b0d8; padding:14px 32px; border-radius:50px;
+            transition:all 0.3s ease;
+          " onmouseover="this.style.background='#d4c0e8';this.style.transform='translateY(-2px)'" 
+             onmouseout="this.style.background='#c4b0d8';this.style.transform='translateY(0)'">Get in Touch</a>
+          <span style="font-size:0.6rem; color:#5a4a6a; letter-spacing:0.1em;">✦ Open to opportunities</span>
+        </div>
+      </div>
+
+      <!-- Right Column - Stats Ring -->
+      <div style="display:flex; justify-content:center; align-items:center; position:relative;">
+        <div style="
+          width:clamp(260px,30vw,400px); height:clamp(260px,30vw,400px);
+          border-radius:50%; border:1px solid rgba(180,150,210,0.08);
+          position:relative; display:flex; align-items:center; justify-content:center;
+        ">
+          <div style="position:absolute; inset:-20px; border-radius:50%; border:1px solid rgba(180,150,210,0.04);"></div>
+          <div style="position:absolute; inset:20px; border-radius:50%; border:1px solid rgba(180,150,210,0.06);"></div>
+          <div style="text-align:center;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(3rem,5vw,5rem); font-weight:200; color:#e8e4f0;">6<span style="color:#7a6a8a;">+</span></div>
+            <div style="font-size:0.7rem; color:#7a6a8a; letter-spacing:0.1em; margin-top:4px;">Years Experience</div>
+            <div style="width:30px; height:1px; background:rgba(180,150,210,0.2); margin:16px auto;"></div>
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(1.2rem,2vw,2rem); font-weight:200; color:#b0a0c0;">80<span style="color:#7a6a8a;">+</span></div>
+            <div style="font-size:0.6rem; color:#5a4a6a; letter-spacing:0.05em;">Contracts Managed</div>
+          </div>
+          <!-- Floating badges -->
+          <div style="position:absolute; top:-10px; right:-10px; background:rgba(180,150,210,0.06); border:1px solid rgba(180,150,210,0.08); border-radius:50px; padding:8px 16px; font-size:0.55rem; color:#b0a0c0; letter-spacing:0.05em;">CAFM</div>
+          <div style="position:absolute; bottom:10px; left:-20px; background:rgba(180,150,210,0.06); border:1px solid rgba(180,150,210,0.08); border-radius:50px; padding:6px 14px; font-size:0.55rem; color:#b0a0c0; letter-spacing:0.05em;">Salesforce</div>
+          <div style="position:absolute; bottom:-15px; right:10px; background:rgba(180,150,210,0.06); border:1px solid rgba(180,150,210,0.08); border-radius:50px; padding:6px 14px; font-size:0.55rem; color:#b0a0c0; letter-spacing:0.05em;">100% Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0.4;">
+    <span style="font-size:0.5rem; letter-spacing:0.3em; color:#5a4a6a; text-transform:uppercase;">Scroll</span>
+    <div style="width:1px; height:40px; background:linear-gradient(to bottom, rgba(180,150,210,0.3), transparent);"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<section style="background:#100d18; border-top:1px solid rgba(180,150,210,0.05); border-bottom:1px solid rgba(180,150,210,0.05); padding:40px 0;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div class="stats-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center;">
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:200; color:#e8e4f0;">6<span style="color:#7a6a8a;">+</span></div>
+        <div style="font-size:0.65rem; color:#5a4a6a; letter-spacing:0.08em; margin-top:4px;">Years Experience</div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:200; color:#e8e4f0;">80<span style="color:#7a6a8a;">+</span></div>
+        <div style="font-size:0.65rem; color:#5a4a6a; letter-spacing:0.08em; margin-top:4px;">Contracts Managed</div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:200; color:#e8e4f0;">100<span style="color:#7a6a8a;">%</span></div>
+        <div style="font-size:0.65rem; color:#5a4a6a; letter-spacing:0.08em; margin-top:4px;">Client Satisfaction</div>
+      </div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,3vw,2.8rem); font-weight:200; color:#e8e4f0;">5<span style="color:#7a6a8a;">+</span></div>
+        <div style="font-size:0.65rem; color:#5a4a6a; letter-spacing:0.08em; margin-top:4px;">CRM Platforms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / OBJECTIVE -->
+<section id="about" style="padding:100px 0; background:#0c0a12; border-bottom:1px solid rgba(180,150,210,0.05);">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div style="display:grid; grid-template-columns:1fr 2fr; gap:60px; align-items:start;">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+          <span style="width:20px; height:1px; background:rgba(180,150,210,0.3);"></span>
+          <span style="font-size:0.6rem; letter-spacing:0.2em; color:#5a4a6a; text-transform:uppercase;">About</span>
+        </div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,2.5vw,2.8rem); font-weight:300; color:#e8e4f0; letter-spacing:-0.03em; line-height:1.2;">
+          Driving Operational <span style="color:#a090b8;">Excellence</span>
+        </h2>
+        <div style="width:40px; height:1px; background:rgba(180,150,210,0.2); margin-top:20px;"></div>
+      </div>
+      <div>
+        <p style="font-size:clamp(0.95rem,1.2vw,1.1rem); font-weight:300; color:#b0a0c0; line-height:2; margin-bottom:20px;">
+          Dedicated and performance-driven professional with over <span style="color:#e8e4f0;">6 years of experience</span> in operations and administrative management with a strong focus in the Facilities Management (FM) industry. Proven expertise in managing contract renewals and streamlining operations to enhance client satisfaction.
+        </p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px;">
+          <div><span style="color:#5a4a6a; font-size:0.7rem;">Nationality</span><br><span style="color:#b0a0c0; font-size:0.9rem; font-weight:300;">Pakistani</span></div>
+          <div><span style="color:#5a4a6a; font-size:0.7rem;">DOB</span><br><span style="color:#b0a0c0; font-size:0.9rem; font-weight:300;">11-08-2000</span></div>
+          <div><span style="color:#5a4a6a; font-size:0.7rem;">Status</span><br><span style="color:#b0a0c0; font-size:0.9rem; font-weight:300;">Single</span></div>
+          <div><span style="color:#5a4a6a; font-size:0.7rem;">Location</span><br><span style="color:#b0a0c0; font-size:0.9rem; font-weight:300;">Karachi, Pakistan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS - Visual Grid -->
+<section id="skills" style="padding:100px 0; background:#100d18; border-bottom:1px solid rgba(180,150,210,0.05);">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div style="text-align:center; margin-bottom:60px;">
+      <span style="font-size:0.6rem; letter-spacing:0.2em; color:#5a4a6a; text-transform:uppercase;">Expertise</span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:200; color:#e8e4f0; margin-top:8px; letter-spacing:-0.03em;">Core <span style="color:#a090b8;">Skills</span></h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <!-- Skill Card 1 -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:32px; transition:all 0.4s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="font-size:1.8rem; margin-bottom:12px;">📋</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.1rem;">CRM & Workflow</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">CAFM</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Salesforce</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Trello</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Slack</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">ClickUp</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">E-sign</span>
+        </div>
+      </div>
+
+      <!-- Skill Card 2 -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:32px; transition:all 0.4s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="font-size:1.8rem; margin-bottom:12px;">🤝</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.1rem;">Client Relations</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Communication</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Interpersonal</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Leadership</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Time Management</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Customer Support</span>
+        </div>
+      </div>
+
+      <!-- Skill Card 3 -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:32px; transition:all 0.4s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="font-size:1.8rem; margin-bottom:12px;">📊</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.1rem;">Administrative</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">MS Office</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Excel</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">PowerPoint</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Reporting</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Onboarding</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Data Privacy</span>
+        </div>
+      </div>
+
+      <!-- Skill Card 4 -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:32px; transition:all 0.4s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="font-size:1.8rem; margin-bottom:12px;">🏢</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.1rem;">Facility Management</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Contract Activation</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Billing</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Service Workflows</span>
+          <span style="font-size:0.65rem; color:#b0a0c0; border:1px solid rgba(180,150,210,0.08); padding:4px 12px; border-radius:50px;">Technician Dispatch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE - Timeline Style -->
+<section id="experience" style="padding:100px 0; background:#0c0a12; border-bottom:1px solid rgba(180,150,210,0.05);">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div style="text-align:center; margin-bottom:60px;">
+      <span style="font-size:0.6rem; letter-spacing:0.2em; color:#5a4a6a; text-transform:uppercase;">Career</span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:200; color:#e8e4f0; margin-top:8px; letter-spacing:-0.03em;">Professional <span style="color:#a090b8;">Journey</span></h2>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:30px;">
+      <!-- Experience 1 -->
+      <div style="display:grid; grid-template-columns:220px 1fr; gap:40px; padding:32px 36px; background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; transition:all 0.4s ease; position:relative;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="border-left:2px solid rgba(180,150,210,0.2); padding-left:20px;">
+          <span style="font-size:0.6rem; color:#5a4a6a; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:4px;">March 2024 – April 2026</span>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.2rem;">Operation Specialist</h3>
+          <p style="font-size:0.75rem; color:#7a6a8a; font-weight:300;">FARNEK SERVICES LLC</p>
+          <p style="font-size:0.7rem; color:#5a4a6a;">Dubai, UAE</p>
+        </div>
+        <div>
+          <ul style="list-style:none; padding:0; margin:0;">
+            <li style="display:flex; gap:12px; padding:6px 0; border-bottom:1px solid rgba(180,150,210,0.03);"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Proficient in CAFM and Salesforce; contract activation and billing coordination</span></li>
+            <li style="display:flex; gap:12px; padding:6px 0; border-bottom:1px solid rgba(180,150,210,0.03);"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Developed new administrative procedures and obtained CEO e-signatures</span></li>
+            <li style="display:flex; gap:12px; padding:6px 0; border-bottom:1px solid rgba(180,150,210,0.03);"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Prepared Sales/Marketing reports; supported hiring, onboarding, and training</span></li>
+            <li style="display:flex; gap:12px; padding:6px 0;"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Served as liaison between facility teams, management, and service providers</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Experience 2 -->
+      <div style="display:grid; grid-template-columns:220px 1fr; gap:40px; padding:32px 36px; background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; transition:all 0.4s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.04)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='rgba(180,150,210,0.02)'">
+        <div style="border-left:2px solid rgba(180,150,210,0.2); padding-left:20px;">
+          <span style="font-size:0.6rem; color:#5a4a6a; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:4px;">Jan 2020 – Feb 2024</span>
+          <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.2rem;">Project Manager</h3>
+          <p style="font-size:0.75rem; color:#7a6a8a; font-weight:300;">GRAPHICS LODGE</p>
+        </div>
+        <div>
+          <ul style="list-style:none; padding:0; margin:0;">
+            <li style="display:flex; gap:12px; padding:6px 0; border-bottom:1px solid rgba(180,150,210,0.03);"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Developed operational strategies to meet business goals and drive growth</span></li>
+            <li style="display:flex; gap:12px; padding:6px 0; border-bottom:1px solid rgba(180,150,210,0.03);"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Led cross-functional teams including Sales, PMs, and Production</span></li>
+            <li style="display:flex; gap:12px; padding:6px 0;"><span style="color:#7a6a8a; font-size:0.7rem;">✦</span><span style="font-size:0.8rem; color:#b0a0c0; font-weight:300; line-height:1.8;">Implemented quality control processes and collaborated with clients</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION + CERTIFICATES - Split -->
+<section style="padding:100px 0; background:#100d18; border-bottom:1px solid rgba(180,150,210,0.05);">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div style="text-align:center; margin-bottom:60px;">
+      <span style="font-size:0.6rem; letter-spacing:0.2em; color:#5a4a6a; text-transform:uppercase;">Credentials</span>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:200; color:#e8e4f0; margin-top:8px; letter-spacing:-0.03em;">Education & <span style="color:#a090b8;">Certificates</span></h2>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:40px;">
+      <!-- Education -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:36px;">
+        <div style="font-size:2rem; margin-bottom:16px;">🎓</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.2rem; margin-bottom:20px;">Education</h3>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div><span style="color:#a090b8; font-size:0.8rem;">Matriculation (2015)</span><br><span style="color:#7a6a8a; font-size:0.75rem;">Pre-Engineering, The Fahims</span></div>
+          <div><span style="color:#a090b8; font-size:0.8rem;">Intermediate (2017)</span><br><span style="color:#7a6a8a; font-size:0.75rem;">Pre-Engineering, Ibne Rushd Govt College</span></div>
+          <div><span style="color:#a090b8; font-size:0.8rem;">Course (2018)</span><br><span style="color:#7a6a8a; font-size:0.75rem;">MS Office, NED University</span></div>
+          <div><span style="color:#a090b8; font-size:0.8rem;">Diploma (2020)</span><br><span style="color:#7a6a8a; font-size:0.75rem;">Software, Aptech</span></div>
+        </div>
+      </div>
+
+      <!-- Certificates -->
+      <div style="background:rgba(180,150,210,0.02); border:1px solid rgba(180,150,210,0.06); border-radius:16px; padding:36px;">
+        <div style="font-size:2rem; margin-bottom:16px;">📜</div>
+        <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:300; color:#e8e4f0; font-size:1.2rem; margin-bottom:20px;">Certificates</h3>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:rgba(180,150,210,0.03); border-radius:8px; border-left:1px solid rgba(180,150,210,0.15);">
+            <span style="color:#a090b8;">✦</span>
+            <span style="color:#b0a0c0; font-size:0.8rem; font-weight:300;">Workshop on Client Relationship Management</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:rgba(180,150,210,0.03); border-radius:8px; border-left:1px solid rgba(180,150,210,0.15);">
+            <span style="color:#a090b8;">✦</span>
+            <span style="color:#b0a0c0; font-size:0.8rem; font-weight:300;">Training Session on Effective Presentation Skills</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:rgba(180,150,210,0.03); border-radius:8px; border-left:1px solid rgba(180,150,210,0.15);">
+            <span style="color:#a090b8;">✦</span>
+            <span style="color:#b0a0c0; font-size:0.8rem; font-weight:300;">Training Session on Communication for Impact</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact" style="background:#0c0a12; padding:80px 0 30px;">
+  <div style="max-width:1280px; margin:0 auto; padding:0 32px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; border-bottom:1px solid rgba(180,150,210,0.06); padding-bottom:60px;">
+      <div>
+        <span style="font-size:0.6rem; letter-spacing:0.2em; color:#5a4a6a; text-transform:uppercase;">Contact</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:clamp(2.5rem,5vw,4.5rem); font-weight:200; color:#e8e4f0; line-height:1.1; margin-top:12px; letter-spacing:-0.03em;">
+          Let's <span style="color:#a090b8;">Connect</span>
+        </h2>
+        <p style="color:#7a6a8a; font-weight:300; margin-top:16px; font-size:1rem; max-width:400px;">Open to new opportunities, collaborations, and conversations.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <a href="mailto:Amnaayaz2000.11@gmail.com" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border:1px solid rgba(180,150,210,0.06); border-radius:12px; text-decoration:none; color:#e8e4f0; transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.03)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='transparent'">
+          <span><span style="font-size:0.6rem; color:#5a4a6a; display:block; letter-spacing:0.05em;">Email</span><span style="font-size:0.85rem; font-weight:300;">Amnaayaz2000.11@gmail.com</span></span>
+          <span style="color:#5a4a6a;">→</span>
+        </a>
+        <a href="tel:+923313541228" style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border:1px solid rgba(180,150,210,0.06); border-radius:12px; text-decoration:none; color:#e8e4f0; transition:all 0.3s ease;" onmouseover="this.style.borderColor='rgba(180,150,210,0.2)';this.style.background='rgba(180,150,210,0.03)'" onmouseout="this.style.borderColor='rgba(180,150,210,0.06)';this.style.background='transparent'">
+          <span><span style="font-size:0.6rem; color:#5a4a6a; display:block; letter-spacing:0.05em;">Phone</span><span style="font-size:0.85rem; font-weight:300;">+92 331 3541228</span></span>
+          <span style="color:#5a4a6a;">→</span>
+        </a>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border:1px solid rgba(180,150,210,0.06); border-radius:12px;">
+          <span><span style="font-size:0.6rem; color:#5a4a6a; display:block; letter-spacing:0.05em;">Location</span><span style="font-size:0.85rem; font-weight:300; color:#b0a0c0;">Karachi, Pakistan</span></span>
+          <span style="color:#5a4a6a;">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:24px; flex-wrap:wrap; gap:12px;">
+      <p style="font-size:0.6rem; color:#3a2e44; letter-spacing:0.05em;">© 2025 Amna Ayaz. All rights reserved.</p>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="
+        background:transparent; border:1px solid rgba(180,150,210,0.08); 
+        border-radius:50px; padding:8px 20px; color:#5a4a6a; font-size:0.6rem;
+        letter-spacing:0.1em; cursor:pointer; transition:all 0.3s ease;
+        font-family:inherit;
+      " onmouseover="this.style.borderColor='rgba(180,150,210,0.3)';this.style.color='#b0a0c0'" 
+         onmouseout="this.style.borderColor='rgba(180,150,210,0.08)';this.style.color='#5a4a6a'">↑ Back to Top</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // ─── CURSOR ──────────────────────────────────────────────
+    const ring = document.getElementById('cursor-ring');
+    const dot = document.getElementById('cursor-dot');
+    if (ring && dot) {
+      let rx = 0, ry = 0, tx = 0, ty = 0;
+      const updateCursor = (e) => { tx = e.clientX; ty = e.clientY; dot.style.left = tx + 'px'; dot.style.top = ty + 'px'; };
+      window.addEventListener('mousemove', updateCursor, { passive: true });
+      window.addEventListener('touchmove', (e) => { if (e.touches.length) updateCursor(e.touches[0]); }, { passive: true });
+      function animateCursor() {
+        rx += (tx - rx) * 0.08;
+        ry += (ty - ry) * 0.08;
+        ring.style.left = rx + 'px';
+        ring.style.top = ry + 'px';
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+      document.querySelectorAll('a,button,.skill-card').forEach(el => {
+        el.addEventListener('mouseenter', () => { ring.style.transform = 'translate(-50%,-50%) scale(1.8)'; ring.style.borderColor = 'rgba(180,150,210,0.5)'; ring.style.width = '50px'; ring.style.height = '50px'; });
+        el.addEventListener('mouseleave', () => { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(180,150,210,0.25)'; ring.style.width = '40px'; ring.style.height = '40px'; });
+      });
+    }
+
+    // ─── PRELOADER ────────────────────────────────────────────
+    const numEl = document.getElementById('preloader-num');
+    const preEl = document.getElementById('preloader');
+    let val = 0;
+    const preInterval = setInterval(() => {
+      val += Math.random() * 12 + 4;
+      if (val >= 100) { val = 100; clearInterval(preInterval);
+        if (numEl) numEl.textContent = '100';
+        setTimeout(() => {
+          if (preEl) { preEl.style.opacity = '0'; preEl.style.transform = 'scale(0.95)';
+            setTimeout(() => { if (preEl) preEl.style.display = 'none'; }, 600);
+          }
+        }, 400);
+      } else {
+        if (numEl) numEl.textContent = Math.round(val).toString().padStart(2, '0');
+      }
+    }, 120);
+
+    // ─── NAVBAR SCROLL ────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (!navbar) return;
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(12,10,18,0.85)';
+        navbar.style.backdropFilter = 'blur(20px)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+      }
+    }, { passive: true });
+
+    // ─── PARTICLE CANVAS ──────────────────────────────────────
+    (function() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const particles = [];
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+      for (let i = 0; i < 500; i++) {
+        particles.push({
+          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+          vx: (Math.random() - 0.5) * 0.08, vy: (Math.random() - 0.5) * 0.08,
+          r: Math.random() * 1 + 0.2, a: Math.random() * 0.4 + 0.05,
+          ph: Math.random() * Math.PI * 2,
+        });
+      }
+      let t = 0;
+      function draw() {
+        if (!canvas || !ctx) return;
+        t += 0.003;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          const dx = mouse.x - p.x, dy = mouse.y - p.y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          const inf = Math.max(0, 1 - dist / 250);
+          p.x += p.vx + dx * inf * 0.001 + Math.sin(t + p.ph) * 0.04;
+          p.y += p.vy + dy * inf * 0.001 + Math.cos(t * 0.6 + p.ph) * 0.04;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+          const pulse = Math.sin(t * 1.4 + p.ph) * 0.15 + 0.85;
+          const bright = Math.round(170 + inf * 50);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${bright},${bright - 30},${bright + 20},${p.a * pulse})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ─── SMOOTH ANCHOR ─────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
